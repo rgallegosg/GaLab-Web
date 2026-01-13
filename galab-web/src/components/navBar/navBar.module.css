@@ -1,0 +1,147 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 11vh;
+  background: var(--color-quaternary);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.navItem {
+  list-style: none;
+}
+.navItem {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeSlideIn 0.4s ease forwards;
+}
+
+/* Para que cada item entre con un pequeño delay */
+.navItem:nth-child(1) { animation-delay: 0.1s; }
+.navItem:nth-child(2) { animation-delay: 0.2s; }
+.navItem:nth-child(3) { animation-delay: 0.3s; }
+.navItem:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navBrand,
+.navLink {
+  text-decoration: none;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.navBrand img {
+  width: 150px;
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3rem;
+}
+
+.navToggler div {
+  width: 2.5rem;
+  height: 0.4rem;
+  margin: 0.4rem;
+  background: var(--color-primary);
+  transition: 0.4s ease-in;
+}
+
+.navToggler {
+  cursor: pointer;
+  display: none;
+}
+
+
+.navLink {
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background: transparent;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+
+
+.navLink:hover {
+  color: var(--color-tertiary);
+}
+
+.navLink:hover::after {
+  width: 100%;
+  background: var(--color-tertiary);
+}
+
+.active {
+  color: var(--color-secondary);
+}
+
+.active::after {
+  width: 100%;
+  background: var(--color-secondary);
+}
+
+@media screen and (max-width: 768px) {
+  .navToggler {
+    display: block;
+  }
+
+  .navMenu {
+    position: fixed;
+    top: 7.9vh;
+    right: 0;
+    width: 50%;
+    height: 93vh;
+    background: var(--color-quaternary);
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: 0.5s ease-in;
+  }
+}
+
+.navActive {
+  transform: translateX(0);
+}
+
+.toggle .line1 {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.toggle .line2 {
+  opacity: 0;
+}
+
+.toggle .line3 {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.line1,
+.line2,
+.line3 {
+  width: 2.5rem;
+  height: 0.4rem;
+  margin: 0.4rem;
+  background: var(--color-primary);
+  transition: 0.4s ease-in;
+}
